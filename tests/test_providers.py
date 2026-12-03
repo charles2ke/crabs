@@ -321,6 +321,37 @@ class BlsProviderTests(unittest.TestCase):
             )
 
 
+class PartnerBookingUrlTests(unittest.TestCase):
+    def test_static_booking_url_is_the_fallback_link(self):
+        official = "https://visa.example.invalid/irl/en/fra/"
+        # (parser, provider, items_path, index of the fixture slot without its own link)
+        cases = (
+            (parse_vfs_availability, "vfs-global", "data.days", 1),
+            (parse_tls_availability, "tlscontact", "calendar.days", 0),
+            (parse_bls_availability, "bls-international", "availability", 0),
+        )
+        for parse, name, items_path, fallback_index in cases:
+            with self.subTest(provider=name):
+                options = {
+                    "base_url": "https://portal.example.invalid",
+                    "booking_path": "/book",
+                    "booking_url": official,
+                    "response": {"items_path": items_path},
+                }
+                slots = parse(
+                    Watch("IE", "FR", "Dublin", provider=name),
+                    load_fixture(name, "available.json"),
+                    options,
+                    request_url="https://portal.example.invalid/api",
+                )
+                links = [slot.booking_url or "" for slot in slots]
+                self.assertEqual(links[fallback_index], official)
+                # A link supplied by the response itself still wins.
+                self.assertTrue(
+                    links[1 - fallback_index].startswith("https://portal.example.invalid/book?")
+                )
+
+
 class AdapterHttpStatusTests(unittest.TestCase):
     @staticmethod
     def _vfs_failing_with(error):
