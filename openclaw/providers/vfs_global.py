@@ -14,6 +14,7 @@ from ._portal_common import (
     coerce_seats,
     ensure_no_sign_in_wall,
     ensure_not_html,
+    fallback_booking_url,
     value_at,
 )
 
@@ -82,11 +83,7 @@ def parse_vfs_availability(
     time_key = str(response.get("time_key", "time"))
     seats_key = str(response.get("seats_key", "count"))
     booking_key = str(response.get("booking_url_key", "bookingUrl"))
-    default_booking_url = build_url(
-        str(options.get("base_url") or ""),
-        str(options.get("booking_path") or ""),
-        dict(options.get("booking_query") or {}),
-    )
+    default_booking_url = fallback_booking_url(options)
 
     slots: list[Slot] = []
     for day in items:

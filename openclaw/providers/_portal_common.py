@@ -87,6 +87,22 @@ def build_url(base_url: str, path: str, query: Mapping[str, Any] | None = None) 
     return url
 
 
+def fallback_booking_url(options: Mapping[str, Any]) -> str:
+    """Return the booking link for slots whose response carries none.
+
+    A static ``booking_url`` wins; otherwise ``booking_path`` and
+    ``booking_query`` are joined to ``base_url``.
+    """
+    booking_url = options.get("booking_url")
+    if booking_url:
+        return str(booking_url)
+    return build_url(
+        str(options.get("base_url") or ""),
+        str(options.get("booking_path") or ""),
+        dict(options.get("booking_query") or {}),
+    )
+
+
 def redact_booking_url(url: str | None) -> str | None:
     """Redact common personal identifiers from booking-link query parameters."""
     if not url:

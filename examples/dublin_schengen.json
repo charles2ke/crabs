@@ -1,0 +1,393 @@
+{
+  "metadata": {
+    "name": "Dublin Schengen slot watch (one template watch per Schengen state)",
+    "notes": "Template only. Polling endpoints are example.invalid placeholders: configure only endpoints you are allowed to access and comply with portal terms and local law. Each booking_url is the state's official website from docs/dublin.md (checked 3 December 2026); alerts link to it and it is never requested. Represented states repeat the representing state's endpoint, so keep one watch per calendar."
+  },
+  "poll_interval": 900,
+  "jitter": 180,
+  "state_file": ".openclaw/dublin-schengen-state.json",
+  "notifiers": [
+    { "type": "console" }
+  ],
+  "watches": [
+    {
+      "country_from": "IE",
+      "country_to": "AT",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "vfs-global",
+      "options": {
+        "base_url": "https://vfs.example.invalid",
+        "availability_path": "/api/appointments/availability",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "AUT",
+        "booking_url": "https://visa.vfsglobal.com/irl/en/aut/book-an-appointment"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "BE",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/be/availability",
+        "booking_url": "https://visaonweb.diplomatie.be/"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "BG",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/bg/availability",
+        "booking_url": "https://www.mfa.bg/en/embassyinfo/ireland"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "CH",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "vfs-global",
+      "options": {
+        "base_url": "https://vfs.example.invalid",
+        "availability_path": "/api/appointments/availability",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "AUT",
+        "booking_url": "https://visa.vfsglobal.com/irl/en/aut/book-an-appointment"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "CZ",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/cz/availability",
+        "booking_url": "https://mzv.gov.cz/dublin/en/visas_and_consular_information/visa_appointments.html"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "DE",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/de/availability",
+        "booking_url": "https://ie-appointment.visametric.com/"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "DK",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "vfs-global",
+      "options": {
+        "base_url": "https://vfs.example.invalid",
+        "availability_path": "/api/appointments/availability",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "DNK",
+        "booking_url": "https://visa.vfsglobal.com/irl/en/dnk/book-an-appointment"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "EE",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/ee/availability",
+        "booking_url": "https://dublin.mfa.ee/applying-for-a-schengen-visa/"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "ES",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "bls-international",
+      "options": {
+        "base_url": "https://bls.example.invalid",
+        "availability_path": "/api/appointments/slots",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "ESP",
+        "booking_url": "https://ireland.blsspainvisa.com/"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "FI",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "vfs-global",
+      "options": {
+        "base_url": "https://vfs.example.invalid",
+        "availability_path": "/api/appointments/availability",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "DNK",
+        "booking_url": "https://visa.vfsglobal.com/irl/en/dnk/book-an-appointment"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "FR",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "tlscontact",
+      "options": {
+        "base_url": "https://tls.example.invalid",
+        "availability_path": "/api/calendar/availability",
+        "location_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "destination_code": "FRA",
+        "booking_url": "https://public.visas-fr.tlscontact.com/en-us/country/ie/vac/ieDUB2fr"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "GR",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/gr/availability",
+        "booking_url": "https://www.mfa.gr/ireland/en/services/citizen-services/schedule-an-appointment/"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "HR",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "vfs-global",
+      "options": {
+        "base_url": "https://vfs.example.invalid",
+        "availability_path": "/api/appointments/availability",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "HRV",
+        "booking_url": "https://visa.vfsglobal.com/irl/en/hrv/book-an-appointment"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "HU",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "vfs-global",
+      "options": {
+        "base_url": "https://vfs.example.invalid",
+        "availability_path": "/api/appointments/availability",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "HUN",
+        "booking_url": "https://visa.vfsglobal.com/irl/en/hun/book-an-appointment"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "IS",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "vfs-global",
+      "options": {
+        "base_url": "https://vfs.example.invalid",
+        "availability_path": "/api/appointments/availability",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "ISL",
+        "booking_url": "https://visa.vfsglobal.com/irl/en/isl/book-an-appointment"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "IT",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/it/availability",
+        "booking_url": "https://prenotami.esteri.it/"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "LI",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "vfs-global",
+      "options": {
+        "base_url": "https://vfs.example.invalid",
+        "availability_path": "/api/appointments/availability",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "AUT",
+        "booking_url": "https://visa.vfsglobal.com/irl/en/aut/book-an-appointment"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "LT",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/lt/availability",
+        "booking_url": "https://ie.mfa.lt/en/travel-and-residence/general-information/86"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "LU",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/be/availability",
+        "booking_url": "https://visaonweb.diplomatie.be/"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "LV",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/lt/availability",
+        "booking_url": "https://ie.mfa.lt/en/travel-and-residence/general-information/86"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "MT",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/mt/availability",
+        "booking_url": "https://missions.foreign.gov.mt/embassies/ireland/services/"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "NL",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "vfs-global",
+      "options": {
+        "base_url": "https://vfs.example.invalid",
+        "availability_path": "/api/appointments/availability",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "NLD",
+        "booking_url": "https://visa.vfsglobal.com/irl/en/nld/book-an-appointment"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "NO",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "vfs-global",
+      "options": {
+        "base_url": "https://vfs.example.invalid",
+        "availability_path": "/api/appointments/availability",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "DNK",
+        "booking_url": "https://visa.vfsglobal.com/irl/en/dnk/book-an-appointment"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "PL",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/pl/availability",
+        "booking_url": "https://secure.e-konsulat.gov.pl/placowki/151/wiza-schengen"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "PT",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/pt/availability",
+        "booking_url": "https://vistos.mne.gov.pt/en/"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "RO",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "http-json",
+      "options": {
+        "url": "https://example.invalid/api/dublin/ro/availability",
+        "booking_url": "https://eviza.mae.ro/"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "SE",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "vfs-global",
+      "options": {
+        "base_url": "https://vfs.example.invalid",
+        "availability_path": "/api/appointments/availability",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "DNK",
+        "booking_url": "https://visa.vfsglobal.com/irl/en/dnk/book-an-appointment"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "SI",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "vfs-global",
+      "options": {
+        "base_url": "https://vfs.example.invalid",
+        "availability_path": "/api/appointments/availability",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "AUT",
+        "booking_url": "https://visa.vfsglobal.com/irl/en/aut/book-an-appointment"
+      }
+    },
+    {
+      "country_from": "IE",
+      "country_to": "SK",
+      "city": "Dublin",
+      "visa_category": "short-stay",
+      "provider": "vfs-global",
+      "options": {
+        "base_url": "https://vfs.example.invalid",
+        "availability_path": "/api/appointments/availability",
+        "centre_code": "DUBLIN",
+        "category_code": "SCHENGEN_SHORT_STAY",
+        "mission_code": "SVK",
+        "booking_url": "https://visa.vfsglobal.com/irl/en/svk/book-an-appointment"
+      }
+    }
+  ]
+}

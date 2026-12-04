@@ -5,6 +5,17 @@ format. This project follows semantic versioning.
 
 ## [Unreleased]
 
+### Added
+- `docs/dublin.md` lists where each Schengen state takes short-stay visa
+  applications from Ireland, with its official booking and information
+  websites as checked on 3 December 2026.
+- `examples/dublin_schengen.json` has one template watch per Schengen state.
+  Each polls a placeholder `example.invalid` endpoint and links to the state's
+  official booking website in alerts.
+- The `vfs-global`, `tlscontact`, and `bls-international` adapters accept a
+  static `booking_url` option, used as the alert link for a slot whose
+  response carries no link of its own.
+
 ## [1.1.0] - 2026-11-22
 
 Supersedes the `v1.1` tag: its release run failed the version check because the

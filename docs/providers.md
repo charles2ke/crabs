@@ -15,6 +15,10 @@
 The partner adapters additionally support `sub_category_code`, static `query`
 and `headers`, `booking_path`/`booking_query`, and a declarative `response`
 mapping (`items_path`, date/time/seats keys, and related shape settings).
+A slot whose response carries no booking link of its own links to `booking_url`
+when set, such as a portal's public booking page, and otherwise to
+`booking_path` and `booking_query` joined to `base_url`. `booking_url` is only
+shown in alerts; it is never requested.
 
 ## Authentication
 

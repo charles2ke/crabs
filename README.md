@@ -85,7 +85,10 @@ A minimal config is one notifier and one watch:
 For a real portal, copy one of the `examples/dublin_http.json`,
 `examples/dublin_vfs.json`, `examples/dublin_tls.json`, or
 `examples/dublin_bls.json` files and configure
-only an endpoint you are entitled to poll. Secrets belong in environment
+only an endpoint you are entitled to poll. To find where each Schengen state
+takes applications in Dublin, see [Applying from Dublin](docs/dublin.md);
+`examples/dublin_schengen.json` has one template watch per state that links to
+the state's official website in alerts. Secrets belong in environment
 variables and are referenced as `${VAR}`. Then validate offline before the
 first live run:
 
@@ -184,6 +187,7 @@ the exit-code table.
 
 - [Configuration and CLI](docs/configuration.md)
 - [Provider and authentication reference](docs/providers.md)
+- [Applying from Dublin: Schengen application websites](docs/dublin.md)
 - [Notifier reference](docs/notifiers.md)
 - [Scheduling with Actions, cron, or systemd](docs/scheduling.md)
 - [Security and responsible use](docs/security.md)

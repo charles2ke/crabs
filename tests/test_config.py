@@ -5,10 +5,12 @@ from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from urllib.parse import urlsplit
 
 from openclaw.config import ConfigError, load_config, parse_config
 from openclaw.models import Slot, Watch
 from openclaw.notifiers import build_notifier
+from openclaw.providers import HttpJsonProvider, get_provider
 
 PW = "pass" + "word"
 
@@ -339,6 +341,40 @@ class ConfigTests(unittest.TestCase):
         config = load_config(Path(__file__).resolve().parents[1] / "examples" / "dublin_auth.json")
         self.assertEqual(len(config.watches), 1)
         self.assertEqual(config.watches[0].options["auth"]["type"], "form")
+
+    def test_dublin_schengen_template_has_one_offline_watch_per_state(self):
+        config = load_config(
+            Path(__file__).resolve().parents[1] / "examples" / "dublin_schengen.json"
+        )
+        schengen = (
+            "AT BE BG CH CZ DE DK EE ES FI FR GR HR HU IS IT LI LT LU LV MT NL NO PL PT RO SE SI SK"
+        ).split()
+        self.assertEqual(sorted(watch.country_to for watch in config.watches), sorted(schengen))
+
+        requested = []
+
+        def fake_get_json(provider, url, headers):
+            requested.append(url)
+            return []
+
+        def fake_get_json_with_auth(provider, watch, url, headers, auth):
+            requested.append(url)
+            return []
+
+        with patch.object(HttpJsonProvider, "_get_json", fake_get_json), patch.object(
+            HttpJsonProvider, "_get_json_with_auth", fake_get_json_with_auth
+        ):
+            for watch in config.watches:
+                with self.subTest(state=watch.country_to):
+                    self.assertEqual((watch.country_from, watch.city), ("IE", "Dublin"))
+                    self.assertTrue(str(watch.options.get("booking_url")).startswith("https://"))
+                    # Every watch carries the options its adapter needs.
+                    self.assertEqual(get_provider(watch.provider).fetch(watch), [])
+
+        # Official websites are alert links only; the template never polls a live host.
+        self.assertEqual(len(requested), len(config.watches))
+        for url in requested:
+            self.assertTrue(str(urlsplit(url).hostname).endswith("example.invalid"), url)
 
     def test_load_invalid_json(self):
         with TemporaryDirectory() as tmp:

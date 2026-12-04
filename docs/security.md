@@ -2,10 +2,12 @@
 
 Open Claw reads only endpoints the operator configures. It contains no live
 consulate endpoints, does not bypass CAPTCHA, WAF, authentication, or rate
-limits, and never books, holds, or submits an appointment. When a portal
-answers with a CAPTCHA or anti-bot challenge, the poll fails and a
-provider-health warning is raised for a human to handle; the challenge is
-never solved or worked around. When a portal answers HTTP 429 or 503 with
+limits, and never books, holds, or submits an appointment. The official
+websites in [Applying from Dublin](dublin.md) and the `booking_url` links in
+`examples/dublin_schengen.json` are for people to open; Open Claw never
+requests them. When a portal answers with a CAPTCHA or anti-bot challenge, the
+poll fails and a provider-health warning is raised for a human to handle; the
+challenge is never solved or worked around. When a portal answers HTTP 429 or 503 with
 `Retry-After`, the watch is not polled again until that time (at most 24
 hours), including by later scheduled runs that share the state file.
 
